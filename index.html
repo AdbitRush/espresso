@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#17110c" />
 <title>Espresso — your brew guide</title>
-<meta name="description" content="Grind numbers and step-by-step recipes for the Varia VS3, DeLonghi Dedica and moka pot." />
+<meta name="description" content="Grind numbers and step-by-step recipes for the DeLonghi Magnifica S, Varia VS3, DeLonghi Dedica and moka pot." />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
@@ -1278,6 +1278,88 @@ html.reveal-armed .mk-rv:not(.in){ opacity:0; transform:translateY(14px); }
 @media (max-width:760px){ .bk-hero .cup3d-grab{inset-block:6% 52%;inset-inline:10%;width:auto} }
 @media (prefers-reduced-motion:reduce){ .bk-hero .cup3d{transition:none} }
 </style>
+<style id="v3-css">
+/* v3 — whole-site refresh (2026-12-09). Look only: same markup and ids. */
+:root{ --v3-crema:#e9a95b; --v3-gold:linear-gradient(135deg,#ffd9a0,#e9a95b 45%,#b8652e); --v3-r:22px; }
+body::before{content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;
+  background:radial-gradient(40vmax 30vmax at 15% 20%,rgba(233,169,91,.16),transparent 70%),
+             radial-gradient(36vmax 30vmax at 85% 70%,rgba(184,101,46,.14),transparent 70%),
+             radial-gradient(30vmax 24vmax at 60% 10%,rgba(255,217,160,.08),transparent 70%);
+  animation:v3Drift 26s ease-in-out infinite alternate}
+@keyframes v3Drift{to{transform:translate(4vmax,-3vmax) rotate(6deg)}}
+
+/* section titles get a crema rule */
+.sec-t{display:flex;align-items:center;gap:12px;color:var(--v3-crema)!important}
+.sec-t::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(233,169,91,.55),transparent)}
+[dir="rtl"] .sec-t::after{background:linear-gradient(270deg,rgba(233,169,91,.55),transparent)}
+
+/* machine tiles: lift, glow, 3D tilt (JS sets --rx/--ry) */
+.machines{perspective:900px}
+.machine{border-radius:var(--v3-r)!important;overflow:hidden;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .25s ease, box-shadow .3s ease, border-color .3s!important;transform-style:preserve-3d;will-change:transform}
+.machine:hover{box-shadow:0 30px 60px -30px rgba(0,0,0,.8),0 0 0 1px rgba(233,169,91,.45)!important}
+.machine .mic{transition:transform .6s cubic-bezier(.2,.8,.2,1)!important}
+.machine:hover .mic{transform:scale(1.07)}
+.machine[aria-pressed="true"]{box-shadow:0 0 0 2px var(--v3-crema),0 26px 50px -24px rgba(233,169,91,.7)!important}
+.machine[aria-pressed="true"]::after{content:"✓";position:absolute;top:10px;inset-inline-end:10px;width:28px;height:28px;border-radius:50%;
+  display:grid;place-items:center;background:var(--v3-gold);color:#2a160a;font-weight:900;font-size:.85rem;box-shadow:0 6px 14px -4px rgba(0,0,0,.5)}
+
+/* drink chips: pills with a warm active glow */
+.chip{border-radius:999px!important;transition:transform .15s, box-shadow .2s, background .2s!important}
+.chip:hover{transform:translateY(-2px)}
+.chip[aria-pressed="true"]{background:var(--v3-gold)!important;color:#2a160a!important;border-color:transparent!important;
+  box-shadow:0 10px 24px -10px rgba(233,169,91,.9)!important}
+
+/* recipe card */
+.recipe{border-radius:28px!important;box-shadow:0 40px 90px -50px rgba(0,0,0,.9)!important;animation:v3In .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes v3In{from{opacity:0;transform:translateY(18px)}}
+.recipe .hero{position:relative;overflow:hidden}
+.recipe .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 55%,var(--card) 100%)}
+.recipe .hero img{animation:v3Ken 18s ease-in-out infinite alternate}
+@keyframes v3Ken{to{transform:scale(1.08) translate(-1.5%,-1%)}}
+.rhead h2{background:var(--v3-gold);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+
+/* the numbers: glowing gauge cells */
+.readout{border-radius:22px!important;box-shadow:inset 0 0 0 1px rgba(233,169,91,.18),0 20px 40px -26px rgba(0,0,0,.8)!important}
+.readout .cell{border-radius:16px!important;transition:transform .2s, box-shadow .2s}
+.readout .cell:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(233,169,91,.4),0 12px 24px -14px rgba(233,169,91,.5)}
+.readout .cell.grind{background:radial-gradient(120% 100% at 50% 0%,rgba(233,169,91,.22),transparent 70%)!important}
+.readout .cell .v{text-shadow:0 0 22px rgba(233,169,91,.45)}
+.readout .cell .v.long{font-size:clamp(1.1rem,3.6vw,1.45rem)!important;line-height:1.15}
+
+.dial-note{border-radius:16px!important;border-inline-start:4px solid var(--v3-crema)!important;background:rgba(233,169,91,.08)!important;padding:12px 16px!important}
+.milk-box{border-radius:18px!important;border:1px solid rgba(233,169,91,.25)!important}
+
+/* gear: cards with an icon badge */
+.gear li{border-radius:16px!important;transition:transform .2s, border-color .2s, background .2s!important}
+.gear li:hover{transform:translateX(4px);border-color:rgba(233,169,91,.45)!important}
+[dir="rtl"] .gear li:hover{transform:translateX(-4px)}
+.gear .gi{width:40px;height:40px;border-radius:12px;display:grid!important;place-items:center;flex:none;
+  background:rgba(233,169,91,.14);font-size:1.25rem}
+.gear .star{background:var(--v3-gold)!important;color:#2a160a!important;border:0!important}
+
+/* inputs, buttons, ratings */
+.notes input,.notes textarea,.pf-input{border-radius:14px!important;transition:border-color .2s, box-shadow .2s}
+.notes input:focus,.notes textarea:focus{border-color:var(--v3-crema)!important;box-shadow:0 0 0 4px rgba(233,169,91,.18)!important;outline:none}
+.gs-btn{border-radius:12px!important}
+.fav-btn{border-radius:14px!important;transition:transform .15s!important}
+.fav-btn:hover{transform:scale(1.08)}
+.fav-btn.on{background:var(--v3-gold)!important;color:#2a160a!important}
+.taste-b{border-radius:16px!important;transition:transform .15s, box-shadow .2s!important}
+.taste-b:hover{transform:translateY(-2px);box-shadow:0 12px 22px -12px rgba(0,0,0,.6)}
+.player{border-radius:22px!important}
+.timer{border-radius:22px!important}
+
+/* scroll reveal (JS adds .v3-r then .v3-on) */
+.v3-r{opacity:0;transform:translateY(22px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1)}
+.v3-r.v3-on{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  body::before,.recipe,.recipe .hero img{animation:none!important}
+  .v3-r{opacity:1;transform:none;transition:none}
+  .machine{transform:none!important}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -1309,7 +1391,7 @@ html.reveal-armed .mk-rv:not(.in){ opacity:0; transform:translateY(14px); }
     <span class="bk-eyebrow" data-i18n-bk="eyebrow">Grind · dose · time</span>
     <h2 class="bk-display" data-i18n-bk="title">Pull a better shot<br>than yesterday.</h2>
     <p class="bk-lead" data-i18n-bk="lead">Exact grind numbers and step-by-step recipes for the kit you
-      already own — the Varia VS3, the Dedica, a moka pot on the hob. No guesswork, no scales envy.</p>
+      already own — the new Magnifica S bean-to-cup, the Varia VS3, the Dedica, a moka pot on the hob. No guesswork, no scales envy.</p>
     <div class="bk-cta-row">
       <button class="bk-cta" type="button" id="bkStart" data-i18n-bk="cta1">Start with your machine</button>
       <button class="bk-cta ghost" type="button" id="bkSurprise" data-i18n-bk="cta2">Surprise me</button>
@@ -1434,9 +1516,141 @@ const FILTER_GEAR = {
   shaker: {i:"🍸", n:"Cocktail shaker or lidded jar", w:"Shaking espresso hard with ice is what whips a shakerato into silky foam."},
 };
 
+const MAG_GEAR = {
+  beans:  {i:"🌰", n:"Medium–dark, non-oily beans", w:"Built-in grinders hate shiny, oily beans — they gum up the burrs and the chute. Matte beans keep the Magnifica happy.", star:"key"},
+  jug:    {i:"🥛", n:"350 ml steel milk jug", w:"The Magnifica's frother wand needs a steel jug you can angle and feel the heat through."},
+  cups:   {i:"☕", n:"Pre-warmed cups", w:"The cup tray on top is lukewarm at best — rinse cups with hot water from the wand first."},
+  descale:{i:"🧴", n:"DeLonghi EcoDecalk descaler", w:"When the descale light comes on, run the descale cycle — scale is the #1 killer of bean-to-cup machines."},
+  filterw:{i:"💧", n:"Water filter / soft water", w:"Set the water hardness in the menu (test strip in the box) — it decides how often you descale."},
+};
+
 function g(base, extra){ return [...base, ...(extra||[])]; }
 
 const MACHINES = {
+  magnifica:{
+    name:"Magnifica S", sub:"DeLonghi ECAM 22.110.B · bean-to-cup", ic:"✨",
+    drinks:{
+      espresso:{
+        name:"Espresso", tag:"Bean-to-cup shot · ~40 ml in ~25 s",
+        grind:"3", dose:"Strong", yield:"~40 ml", time:"~20–25 s", temp:"Temp: high",
+        dial:"Watery &amp; pale → grinder <b>finer</b> (one notch, e.g. 3 → 2.5) and aroma <b>stronger</b>. Drips slowly &amp; bitter → <b>coarser</b>. Change the grind <b>only while the grinder runs</b>, then judge after 2–3 cups.",
+        timer:{label:"Shot time", target:25, mode:"up"},
+        steps:[
+          "Turn the machine on and let it <b>rinse and heat</b> (the light stops flashing). Run a short hot-water rinse into your cup to warm it.",
+          "Set the <b>aroma dial</b> to strong (about 3 o'clock) — that's the dose the machine grinds.",
+          "Set the grinder dial (inside the bean hopper) to <span class='hl'>{{g}}</span>. <b>Only turn it while the grinder is running.</b>",
+          "Place one cup under the spout, lower the spout close to the cup, and press the <b>one small cup</b> button.",
+          "It grinds, tamps and pulls the shot itself. Aim for <span class='hl'>~40 ml in 20–25 s</span>; program the volume once by holding the button.",
+        ],
+        gear:g([MAG_GEAR.beans,MAG_GEAR.cups,MAG_GEAR.filterw]),
+      },
+      doppio:{
+        name:"Doppio", tag:"Two shots in one cup · strong &amp; short",
+        grind:"3", dose:"X-strong", yield:"~2×35 ml", time:"~25 s ×2", temp:"Temp: high",
+        dial:"A doppio is two short, strong shots. If it tastes thin, go <b>finer</b> half a notch before raising the volume.",
+        timer:{label:"Shot time", target:25, mode:"up"},
+        steps:[
+          "Warm a 120–150 ml cup with hot water from the wand.",
+          "Turn the aroma dial to <b>extra strong</b> (fully clockwise) and the grinder to <span class='hl'>{{g}}</span>.",
+          "Put <b>one</b> cup under both spouts and press the <b>two small cups</b> button — the machine grinds twice and fills the one cup.",
+          "Stir the crema in and drink right away — a doppio fades fast.",
+        ],
+        gear:g([MAG_GEAR.beans,MAG_GEAR.cups]),
+      },
+      lungo:{
+        name:"Long coffee", tag:"Lungo · larger cup straight from the machine",
+        grind:"3.5", dose:"Strong", yield:"~110 ml", time:"~45 s", temp:"Temp: high",
+        dial:"Long pulls go bitter quickly — grind half a notch <b>coarser</b> than espresso, and if it's harsh, make an americano instead.",
+        timer:{label:"Shot time", target:45, mode:"up"},
+        steps:[
+          "Set the grinder to <span class='hl'>{{g}}</span> (one notch coarser than espresso, while it runs) and aroma to strong.",
+          "Place a mug under the spout and press the <b>one large cup</b> button.",
+          "Let it run to ~110 ml. Hold the button to save the volume you like.",
+        ],
+        gear:g([MAG_GEAR.beans,MAG_GEAR.cups,MAG_GEAR.filterw]),
+      },
+      americano:{
+        name:"Americano", tag:"Espresso over hot water from the wand",
+        grind:"3", dose:"Strong", yield:"~40 ml + water", time:"~20–25 s", temp:"Temp: high",
+        dial:"Cleaner and less bitter than the long-coffee button. Adjust strength with the water, not the grind.",
+        timer:{label:"Shot time", target:25, mode:"up"},
+        steps:[
+          "Put a mug under the steam wand, turn the steam knob to <b>hot water</b> and draw <span class='hl'>120–150 ml</span>.",
+          "Move the mug under the spout. Grinder <span class='hl'>{{g}}</span>, aroma strong.",
+          "Press the <b>one small cup</b> button so the shot pours <b>on top</b> of the water — the crema floats.",
+          "Taste, then add a splash more hot water if you like it lighter.",
+        ],
+        gear:g([MAG_GEAR.beans,MAG_GEAR.cups,MAG_GEAR.filterw]),
+      },
+      cappuccino:{
+        name:"Cappuccino", tag:"Shot + thick foam from the frother wand",
+        grind:"3", dose:"Strong", yield:"~40 ml", time:"~20–25 s", temp:"60–65 °C milk",
+        dial:"Milk mutes the coffee — go aroma <b>extra strong</b> or half a notch <b>finer</b> if it tastes milky-weak.",
+        timer:{label:"Shot time", target:25, mode:"up"},
+        milk:"Press the <b>steam</b> button and wait for the light to stay on. Purge the wand into the drip tray. Fill the steel jug 1/3 with cold milk, dip the frother just under the surface, open the steam knob and <b>let it hiss 5–8 s</b> to build foam, then sink it deeper to heat to <b>60–65 °C</b>. Close the knob, wipe and purge.",
+        steps:[
+          "Pull a shot: grinder <span class='hl'>{{g}}</span>, aroma strong, <b>one small cup</b> into a 150–180 ml cup.",
+          "Press the steam button and wait for the light to go steady (~40 s).",
+          "Steam milk with a <b>thick foam</b> — lots of surface hiss with the frother wand.",
+          "Pour roughly <span class='hl'>1/3 espresso · 1/3 milk · 1/3 foam</span>, spooning the foam on last.",
+          "After steaming, press the steam button off and run a little hot water so the next shot isn't too hot.",
+        ],
+        gear:g([MAG_GEAR.beans,MAG_GEAR.jug,MAG_GEAR.cups]),
+      },
+      latte:{
+        name:"Latte", tag:"Doppio drowned in silky milk",
+        grind:"3", dose:"X-strong", yield:"~2×35 ml", time:"~25 s ×2", temp:"60–65 °C milk",
+        dial:"Lots of milk — use the <b>two-cup button into one glass</b> so the coffee still comes through.",
+        timer:{label:"Shot time", target:25, mode:"up"},
+        milk:"Steam button on, wait for the steady light, purge. Frother just under the surface for only <b>2–3 s</b> of hiss, then plunge it deep and heat to <b>60–65 °C</b> — you want silky milk, not stiff foam.",
+        steps:[
+          "Put a tall glass under both spouts. Aroma extra strong, grinder <span class='hl'>{{g}}</span>, press <b>two small cups</b>.",
+          "Turn on steam and texture <span class='hl'>200 ml</span> milk with only a little foam.",
+          "Tap and swirl the jug, then pour steadily into the coffee, finishing with a thin layer of foam.",
+        ],
+        gear:g([MAG_GEAR.beans,MAG_GEAR.jug,MAG_GEAR.cups]),
+      },
+      flatwhite:{
+        name:"Flat white", tag:"Short, strong, thin silky milk",
+        grind:"2.5", dose:"X-strong", yield:"~2×30 ml", time:"~25 s ×2", temp:"55–60 °C milk",
+        dial:"Go half a notch <b>finer</b> and keep the shots short (program ~30 ml) so the coffee punches through the milk.",
+        timer:{label:"Shot time", target:25, mode:"up"},
+        milk:"Barely stretch — <b>1–2 s</b> of hiss, then heat to a cooler <b>55–60 °C</b>. The frother sleeve makes foam easily, so keep the tip deep.",
+        steps:[
+          "Grinder <span class='hl'>{{g}}</span> (while grinding), aroma extra strong, <b>two small cups</b> into one 160 ml cup.",
+          "Steam <span class='hl'>120 ml</span> milk with very little foam.",
+          "Pour low and fast so the milk sinks under the crema and leaves a thin glossy top.",
+        ],
+        gear:g([MAG_GEAR.beans,MAG_GEAR.jug,MAG_GEAR.cups]),
+      },
+      icedlatte:{
+        name:"Iced latte", tag:"Strong double over ice and cold milk",
+        grind:"3", dose:"X-strong", yield:"~2×35 ml", time:"~25 s ×2", temp:"over ice",
+        dial:"Ice dilutes — pull it extra strong, and don't pour hot espresso straight onto milk (it tastes flat).",
+        timer:{label:"Shot time", target:25, mode:"up"},
+        steps:[
+          "Pull <b>two small cups</b> into a small jug: grinder <span class='hl'>{{g}}</span>, aroma extra strong.",
+          "Fill a tall glass with big ice cubes and <span class='hl'>150 ml</span> cold milk.",
+          "Stir the espresso over a couple of ice cubes to chill it, then pour it over the milk.",
+        ],
+        gear:g([MAG_GEAR.beans,COLD_GEAR.ice]),
+      },
+      maintenance:{
+        name:"Care & cleaning", tag:"Weekly brew-unit rinse · descale when the light says",
+        grind:"—", dose:"weekly", yield:"—", time:"~5 min", temp:"lukewarm water",
+        dial:"Most bad-tasting cups from a bean-to-cup are a dirty brew unit or scale — not the grind.",
+        timer:{label:"Total brew", target:300, mode:"up"},
+        steps:[
+          "<b>Daily:</b> empty the grounds container and drip tray when the light asks (with the machine <b>on</b>, so it resets its counter).",
+          "<b>Weekly:</b> turn off, open the side door, press the two red buttons and pull out the brew unit. Rinse it under lukewarm water — <b>no soap</b> — let it dry and slide it back.",
+          "Rinse the frother sleeve after every milk drink: pull it off and wash out dried milk.",
+          "When the <b>descale</b> light comes on, run the descale cycle with DeLonghi descaler (about 45 min). Set the water hardness once so the reminder is accurate.",
+          "If the grinder gets louder or cups get weak, run a few shots on a coarser setting to clear it — never use oily beans.",
+        ],
+        gear:g([MAG_GEAR.descale,MAG_GEAR.filterw,MAG_GEAR.beans]),
+      },
+    },
+  },
   dedica:{
     name:"Dedica", sub:"Espresso machine", ic:"☕",
     drinks:{
@@ -2009,7 +2223,7 @@ const UI = {
   installBtn:{en:"Install", he:"התקנה"},
   iosHint:{en:"Add to your Home Screen: tap <b>Share</b> then <b>Add to Home Screen</b>.", he:"הוסיפו למסך הבית: הקישו <b>שיתוף</b> ואז <b>הוסף למסך הבית</b>."},
   dialIn:{en:"Dial in →", he:"→ כיול"},
-  grindK:{en:"VS3 grind", he:"טחינת VS3"}, onDial:{en:"on dial", he:"בחוגה"},
+  grindK:{en:"VS3 grind", he:"טחינת VS3"}, grindMag:{en:"Grinder dial", he:"חוגת מטחנה"}, aromaU:{en:"aroma dial", he:"חוגת ארומה"}, onDialMag:{en:"1 fine · 7 coarse", he:"1 דק · 7 גס"}, onDial:{en:"on dial", he:"בחוגה"},
   basketLbl:{en:"Basket", he:"סל"},
   bStock:{en:"Stock (pressurized)", he:"מקורי (בלחץ)"},
   bMod:{en:"Unpressurized", he:"ללא לחץ"},
@@ -2080,7 +2294,7 @@ const UI = {
   syncAuto:{en:"Auto-saving on this device ·", he:"נשמר אוטומטית במכשיר זה ·"},
 };
 function tr(k){ const o=UI[k]||{}; return o[lang]||o.en||k; }
-function grindUnit(g){ const n=parseFloat(g); if(isNaN(n)||n<=9.9) return tr("onDial"); return tr("turn2")+" "+(n-10).toFixed(1); }
+function grindUnit(g){ if(state.machine==="magnifica") return tr("onDialMag"); const n=parseFloat(g); if(isNaN(n)||n<=9.9) return tr("onDial"); return tr("turn2")+" "+(n-10).toFixed(1); }
 
 /* --------------------------- user profiles --------------------------- */
 let profile = localStorage.getItem("espresso.profile") || "Me";
@@ -2103,6 +2317,7 @@ function migrateLegacy(){
 }
 
 const HE_MACHINES = {
+  magnifica:{name:"מגניפיקה S", sub:"דה לונגי ECAM 22.110.B · פולים לכוס"},
   dedica:{name:"דדיקה", sub:"מכונת אספרסו"},
   moka:{name:"מקינטה", sub:"מקינטה · על הכיריים"},
   bialetti:{name:"ביאלטי", sub:"מקינטת נירוסטה · אופציה א"},
@@ -2112,6 +2327,10 @@ const HE_MACHINES = {
   milkfoam:{name:"קצף חלב", sub:"קיטור והקצפה"},
 };
 const HE_GEAR = {
+  "Medium–dark, non-oily beans":{n:"פולים בקלייה בינונית-כהה, לא שמנוניים", w:"מטחנות מובנות שונאות פולים מבריקים ושמנוניים — הם סותמים את הסכינים ואת התעלה. פולים מט שומרים על המגניפיקה."},
+  "Pre-warmed cups":{n:"כוסות מחוממות מראש", w:"מגש הכוסות למעלה בקושי פושר — שוטפים את הכוס במים חמים מהצינור קודם."},
+  "DeLonghi EcoDecalk descaler":{n:"נוזל להסרת אבנית של דה לונגי", w:"כשנדלקת נורית האבנית מריצים תוכנית ניקוי — אבנית היא הרוצח מס' 1 של מכונות פולים."},
+  "Water filter / soft water":{n:"פילטר מים / מים רכים", w:"מגדירים את קשיות המים בתפריט (יש פס בדיקה בקופסה) — זה קובע כל כמה זמן מנקים אבנית."},
   "0.1 g pocket scale":{n:"משקל כיס 0.1 גרם", w:"שוקלים מנה פנימה ושוט החוצה — הדרך היחידה ששינויי טחינה באמת אומרים משהו."},
   "Fresh beans, rested 5–14 days":{n:"פולים טריים, במנוחה 5–14 יום", w:"שחרור הגזים נרגע אחרי הקלייה; פולים ישנים לא ייצרו קרמה לא משנה הטחינה."},
   "Filtered water":{n:"מים מסוננים", w:"חצי מהכוס זה מים. מים קשים הורסים טעם וסותמים את הבוילר."},
@@ -2135,6 +2354,7 @@ const HE_GEAR = {
 };
 const HE_TIMER = {"Shot time":"זמן שוט","On the heat":"על האש","Total brew":"זמן חליטה","Steep":"השרייה"};
 const VAL_HE = [
+  [/X-strong/,"חזק מאוד"],[/^Strong$/,"חזק"],[/Temp: high/i,"טמפ': גבוהה"],[/\bweekly\b/i,"שבועי"],[/lukewarm water/i,"מים פושרים"],
   [/fill basket/i,"מילוי סל"],[/full pot/i,"סיר מלא"],[/use concentrate/i,"קונצנטרט"],
   [/pot \+ water/i,"סיר + מים"],[/pot \+ milk/i,"סיר + חלב"],[/tonic \+ ice/i,"טוניק + קרח"],
   [/1:1 milk/i,"1:1 חלב"],[/ \+ water/i," + מים"],[/ water/i," מים"],
@@ -2145,6 +2365,62 @@ const VAL_HE = [
 function tv(s){ if(lang!=="he"||!s) return s; let r=s; for(const [re,he] of VAL_HE) r=r.replace(re,he); return r; }
 
 const HE_DRINKS = {
+  "magnifica/espresso":{name:"אספרסו", tag:"שוט מפולים לכוס · ~40 מ״ל ב-~25 שנ'",
+    dial:"מימי וחיוור → מטחנה <b>דק יותר</b> (חריץ אחד, למשל 3 → 2.5) וארומה <b>חזקה יותר</b>. מטפטף לאט ומר → <b>גס יותר</b>. משנים טחינה <b>רק כשהמטחנה עובדת</b>, ושופטים אחרי 2–3 כוסות.",
+    steps:["מדליקים ונותנים למכונה <b>לשטוף ולהתחמם</b> (עד שהנורית מפסיקה להבהב). מוזגים קצת מים חמים לכוס כדי לחמם אותה.",
+      "מעמידים את <b>חוגת הארומה</b> על חזק (בערך שעה 3) — זו כמות הקפה שהמכונה טוחנת.",
+      "מעמידים את חוגת המטחנה (בתוך מיכל הפולים) על <span class='hl'>{{g}}</span>. <b>מסובבים רק כשהמטחנה פועלת.</b>",
+      "שמים כוס אחת מתחת לפיה, מורידים את הפיה קרוב לכוס, ולוחצים על כפתור <b>כוס קטנה אחת</b>.",
+      "המכונה טוחנת, דוחסת ומחלצת לבד. מכוונים ל-<span class='hl'>~40 מ״ל ב-20–25 שנ'</span>; מתכנתים כמות פעם אחת בלחיצה ארוכה על הכפתור."]},
+  "magnifica/doppio":{name:"דופיו", tag:"שני שוטים בכוס אחת · חזק וקצר",
+    dial:"דופיו זה שני שוטים קצרים וחזקים. אם יוצא דליל — <b>דק יותר</b> בחצי חריץ לפני שמגדילים כמות.",
+    steps:["מחממים כוס 120–150 מ״ל במים חמים מהצינור.",
+      "מסובבים את הארומה ל<b>חזק מאוד</b> (עד הסוף עם השעון) ואת המטחנה ל-<span class='hl'>{{g}}</span>.",
+      "שמים כוס <b>אחת</b> מתחת לשתי הפיות ולוחצים על <b>שתי כוסות קטנות</b> — המכונה טוחנת פעמיים וממלאת את אותה כוס.",
+      "מערבבים את הקרמה ושותים מיד — דופיו מאבד מהר."]},
+  "magnifica/lungo":{name:"קפה ארוך", tag:"לונגו · כוס גדולה ישר מהמכונה",
+    dial:"חליטה ארוכה נהיית מרה מהר — טוחנים חצי חריץ <b>גס יותר</b> מאספרסו, ואם חריף מדי עדיף אמריקנו.",
+    steps:["מעמידים מטחנה על <span class='hl'>{{g}}</span> (חריץ אחד גס יותר מאספרסו, תוך כדי טחינה) וארומה חזקה.",
+      "שמים ספל מתחת לפיה ולוחצים על <b>כוס גדולה אחת</b>.",
+      "נותנים לרוץ עד ~110 מ״ל. לחיצה ארוכה שומרת את הכמות שאוהבים."]},
+  "magnifica/americano":{name:"אמריקנו", tag:"אספרסו מעל מים חמים מהצינור",
+    dial:"נקי ופחות מר מכפתור הקפה הארוך. מכוונים עוצמה עם המים, לא עם הטחינה.",
+    steps:["שמים ספל מתחת לצינור הקיטור, מסובבים את הידית ל<b>מים חמים</b> ומוזגים <span class='hl'>120–150 מ״ל</span>.",
+      "מעבירים את הספל מתחת לפיה. מטחנה <span class='hl'>{{g}}</span>, ארומה חזקה.",
+      "לוחצים על <b>כוס קטנה אחת</b> כך שהשוט נמזג <b>מעל</b> המים — הקרמה צפה.",
+      "טועמים, ומוסיפים עוד קצת מים חמים אם אוהבים קליל יותר."]},
+  "magnifica/cappuccino":{name:"קפוצ'ינו", tag:"שוט + קצף עבה ממקציף הקיטור",
+    dial:"החלב מעמעם את הקפה — ארומה <b>חזקה מאוד</b> או חצי חריץ <b>דק יותר</b> אם יוצא חלבי וחלש.",
+    milk:"לוחצים על כפתור <b>הקיטור</b> ומחכים שהנורית תידלק קבוע. משחררים קיטור למגש. ממלאים כד פלדה ב-1/3 חלב קר, טובלים את המקציף ממש מתחת לפני השטח, פותחים את הידית ו<b>נותנים לו לשרוק 5–8 שנ'</b> לבניית קצף, ואז מורידים עמוק לחימום ל-<b>60–65°C</b>. סוגרים, מנגבים ומשחררים קיטור.",
+    steps:["מחלצים שוט: מטחנה <span class='hl'>{{g}}</span>, ארומה חזקה, <b>כוס קטנה אחת</b> לכוס 150–180 מ״ל.",
+      "לוחצים על כפתור הקיטור ומחכים שהנורית תתייצב (~40 שנ').",
+      "מקציפים חלב עם <b>קצף עבה</b> — הרבה שריקה על פני השטח.",
+      "מוזגים בערך <span class='hl'>1/3 אספרסו · 1/3 חלב · 1/3 קצף</span>, והקצף בכפית בסוף.",
+      "אחרי הקיטור מכבים את כפתור הקיטור ומריצים קצת מים חמים כדי שהשוט הבא לא יהיה חם מדי."]},
+  "magnifica/latte":{name:"לאטה", tag:"דופיו טובע בחלב משיי",
+    dial:"הרבה חלב — משתמשים ב<b>כפתור שתי כוסות לתוך כוס אחת</b> כדי שהקפה עדיין יורגש.",
+    milk:"קיטור דולק, מחכים לנורית קבועה, משחררים. המקציף ממש מתחת לפני השטח רק <b>2–3 שנ'</b> של שריקה, ואז עמוק לחימום ל-<b>60–65°C</b> — רוצים חלב משיי, לא קצף נוקשה.",
+    steps:["שמים כוס גבוהה מתחת לשתי הפיות. ארומה חזקה מאוד, מטחנה <span class='hl'>{{g}}</span>, לוחצים <b>שתי כוסות קטנות</b>.",
+      "מדליקים קיטור ומקציפים <span class='hl'>200 מ״ל</span> חלב עם מעט קצף.",
+      "מקישים ומסחררים את הכד, ואז מוזגים ברצף לתוך הקפה ומסיימים בשכבת קצף דקה."]},
+  "magnifica/flatwhite":{name:"פלאט וייט", tag:"קצר, חזק, חלב משיי דק",
+    dial:"חצי חריץ <b>דק יותר</b> ושוטים קצרים (לתכנת ~30 מ״ל) כדי שהקפה יבלוט מעל החלב.",
+    milk:"כמעט בלי קצף — <b>1–2 שנ'</b> של שריקה, ואז מחממים ל-<b>55–60°C</b> קרירים יותר. שרוול המקציף מייצר קצף בקלות, אז שומרים את הקצה עמוק.",
+    steps:["מטחנה <span class='hl'>{{g}}</span> (תוך כדי טחינה), ארומה חזקה מאוד, <b>שתי כוסות קטנות</b> לכוס אחת של 160 מ״ל.",
+      "מקציפים <span class='hl'>120 מ״ל</span> חלב עם מעט מאוד קצף.",
+      "מוזגים נמוך ומהר כדי שהחלב ישקע מתחת לקרמה וישאיר משטח דק ומבריק."]},
+  "magnifica/icedlatte":{name:"לאטה קר", tag:"דאבל חזק מעל קרח וחלב קר",
+    dial:"הקרח מדלל — מחלצים חזק מאוד, ולא מוזגים אספרסו רותח ישר על החלב (יוצא שטוח).",
+    steps:["מחלצים <b>שתי כוסות קטנות</b> לכד קטן: מטחנה <span class='hl'>{{g}}</span>, ארומה חזקה מאוד.",
+      "ממלאים כוס גבוהה בקוביות קרח גדולות ו-<span class='hl'>150 מ״ל</span> חלב קר.",
+      "מערבבים את האספרסו עם כמה קוביות קרח לקירור, ואז מוזגים מעל החלב."]},
+  "magnifica/maintenance":{name:"טיפול וניקוי", tag:"שטיפת יחידת חליטה שבועית · אבנית כשהנורית מבקשת",
+    dial:"רוב הכוסות הלא טעימות ממכונת פולים הן יחידת חליטה מלוכלכת או אבנית — לא הטחינה.",
+    steps:["<b>יומי:</b> מרוקנים את מיכל הפסולת ומגש הטפטוף כשהנורית מבקשת (כשהמכונה <b>דולקת</b>, כדי שהמונה יתאפס).",
+      "<b>שבועי:</b> מכבים, פותחים את הדלת בצד, לוחצים על שני הכפתורים האדומים ומוציאים את יחידת החליטה. שוטפים במים פושרים — <b>בלי סבון</b> — מייבשים ומחזירים.",
+      "שוטפים את שרוול המקציף אחרי כל משקה חלב: מורידים אותו ושוטפים חלב יבש.",
+      "כשנורית <b>האבנית</b> נדלקת מריצים תוכנית ניקוי עם נוזל של דה לונגי (כ-45 דק'). מגדירים קשיות מים פעם אחת כדי שהתזכורת תהיה מדויקת.",
+      "אם המטחנה נהיית רועשת או הכוסות חלשות — מריצים כמה שוטים על טחינה גסה יותר כדי לנקות. אף פעם לא פולים שמנוניים."]},
   "dedica/espresso":{name:"אספרסו", tag:"השוט הבסיסי · 1:2 ב-25–30 שנ'",
     dial:"מהיר וחיוור מדי → לכו <b>דק יותר</b>. נחנק / מטפטף לנצח → <b>גס יותר</b>.",
     steps:["מדליקים ומחממים <b>לפחות 3 דק'</b>. נועלים את הפורטהפילטר הריק ומריצים שוט סרק לחימום הראש והכוס.",
@@ -2480,8 +2756,8 @@ function renderRecipe(){
       <button class="bt-opt${basket==="unpressurized"?" on":""}" data-b="unpressurized" type="button">${tr("bMod")}</button>
     </div>` : ""}
     <div class="readout" role="group" aria-label="Recipe numbers">
-      <div class="cell grind"><div class="k">${tr("grindK")}</div><div class="v${N.grind?" mine":""}" id="rGrind">${eGrind}</div><div class="u">${grindUnit(eGrind)}</div></div>
-      <div class="cell"><div class="k">${tr("doseK")}</div><div class="v${N.dose?" mine":""}" id="rDose">${eDose}</div><div class="u">${tr("inU")}</div></div>
+      <div class="cell grind"><div class="k">${tr(state.machine==="magnifica"?"grindMag":"grindK")}</div><div class="v${N.grind?" mine":""}" id="rGrind">${eGrind}</div><div class="u">${grindUnit(eGrind)}</div></div>
+      <div class="cell"><div class="k">${tr("doseK")}</div><div class="v${N.dose?" mine":""}" id="rDose">${eDose}</div><div class="u">${tr(state.machine==="magnifica"?"aromaU":"inU")}</div></div>
       <div class="cell"><div class="k">${tr("yieldK")}</div><div class="v${N.yield?" mine":""}" id="rYield">${eYield}</div><div class="u">${tr("outU")}</div></div>
       <div class="cell"><div class="k">${tr("timeK")}</div><div class="v${N.time?" mine":""}" id="rTime">${eTime}</div><div class="u">${t.temp}</div></div>
     </div>
@@ -2490,7 +2766,7 @@ function renderRecipe(){
     <div class="sec-t">${tr("yourRecipe")}</div>
     <div class="notes">
       <div class="custom-grid">
-        <div class="note-field"><label>${tr("grindK")}</label>
+        <div class="note-field"><label>${tr(state.machine==="magnifica"?"grindMag":"grindK")}</label>
           <div class="grind-step">
             <button class="gs-btn" id="gMinus" type="button" aria-label="${tr("finerA")}" title="${tr("finerA")}">−</button>
             <input id="cGrind" inputmode="decimal" maxlength="8" placeholder="${dg}" />
@@ -2573,7 +2849,7 @@ function wireRecipeExtras(fkey){
     // grind ± stepper (− finer / + coarser)
     const nstep=g=> g<3.3?0.1:(g<7?0.2:0.3);
     const nudge=dir=>{ let g=parseFloat((cGrind.value.trim()||cGrind.placeholder).replace(",",".")); if(isNaN(g)) g=parseFloat(cGrind.placeholder)||1;
-      g=Math.max(0,Math.min(9.9, g + dir*nstep(g)));
+      g = state.machine==="magnifica" ? Math.max(1,Math.min(7, g + dir*0.5)) : Math.max(0,Math.min(9.9, g + dir*nstep(g)));
       cGrind.value=(Math.round(g*10)/10).toString();
       cGrind.dispatchEvent(new Event("input")); };
     const gm=$("#gMinus"), gp=$("#gPlus");
@@ -3397,6 +3673,36 @@ if (host && okGL) {
   else renderer.setAnimationLoop(() => { if (!document.hidden && visible) frame(); });
   requestAnimationFrame(() => host.classList.add('ready'));
 }
+</script>
+<script id="v3-js">
+/* v3: tilt on machine tiles, reveal on scroll, and smaller type for long readout values. */
+(function(){
+  var quiet=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine=matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if(fine && !quiet){
+    document.addEventListener("pointermove",function(e){
+      var m=e.target.closest&&e.target.closest(".machine"); 
+      document.querySelectorAll(".machine[style*='--rx']").forEach(function(x){ if(x!==m){x.style.removeProperty("--rx");x.style.removeProperty("--ry");} });
+      if(!m) return; var r=m.getBoundingClientRect();
+      var px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+      m.style.setProperty("--ry",(px*10).toFixed(2)+"deg"); m.style.setProperty("--rx",(-py*10).toFixed(2)+"deg");
+    },{passive:true});
+  }
+  var io=("IntersectionObserver" in window)&&!quiet ? new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("v3-on"); io.unobserve(en.target);} });
+  },{rootMargin:"0px 0px -8% 0px"}) : null;
+  function sweep(){
+    document.querySelectorAll(".readout .cell .v").forEach(function(v){ v.classList.toggle("long", v.textContent.trim().length>7); });
+    if(!io) return;
+    document.querySelectorAll(".recipe .sec-t, .recipe .gear li, .recipe .notes, .recipe .player, .recipe .timer, .recipe .milk-box, .machine").forEach(function(el){
+      if(el.dataset.v3) return; el.dataset.v3="1";
+      var r=el.getBoundingClientRect(); if(r.top<innerHeight) return;  // already on screen: leave it
+      el.classList.add("v3-r"); io.observe(el);
+    });
+  }
+  new MutationObserver(sweep).observe(document.body,{childList:true,subtree:true});
+  sweep();
+})();
 </script>
 </body>
 </html>

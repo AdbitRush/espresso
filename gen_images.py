@@ -68,6 +68,17 @@ DRINKS = {
     "machine_cold": "a tall glass jar of dark cold-brew coffee concentrate with a lid, product photo",
     "machine_filter": "a white ceramic V60 pour-over dripper with a paper filter on a glass carafe, product photo",
     "machine_milkfoam": "a stainless-steel milk frothing pitcher holding glossy white microfoam, product photo",
+    # DeLonghi Magnifica S (ECAM 22.110.B) — the bean-to-cup machine added Dec 2026
+    "machine_magnifica": "a black compact bean-to-cup automatic espresso machine with a silver front panel, round control knobs, a bean hopper lid on top, a manual milk frother wand on the side, on a warm kitchen counter, front product photo",
+    "magnifica_espresso": "an espresso with thick hazelnut crema in a small white cup under the twin spouts of a black automatic bean-to-cup coffee machine",
+    "magnifica_doppio": "a doppio, two espresso shots in one small glass cup with rich crema, coffee beans scattered beside it",
+    "magnifica_lungo": "a long coffee lungo in a white ceramic mug with light crema, beside a black automatic coffee machine",
+    "magnifica_americano": "an americano in a glass mug, espresso with crema floating on hot water",
+    "magnifica_cappuccino": "a cappuccino in a ceramic cup with a tall airy foam cap and cocoa dust, a steel milk jug beside it",
+    "magnifica_latte": "a latte in a tall glass with layers of espresso and silky steamed milk and thin foam",
+    "magnifica_flatwhite": "a flat white in a small cup with glossy microfoam and a small latte-art heart",
+    "magnifica_icedlatte": "an iced latte in a tall glass with big ice cubes, cold milk with espresso swirling in",
+    "magnifica_maintenance": "a removable coffee machine brew unit drying on a towel beside a sink, a clean drip tray and a bottle of descaler, tidy bright kitchen",
 }
 
 def generate(key, subject):
